@@ -190,7 +190,15 @@
               </div>
             </fluent-data-grid-cell>
             <fluent-data-grid-cell grid-column="2" class="row align-items-center">
-              {{ package.Type }}
+              {{~ package_type = package.Type ~}}
+              {{~ for dependency in package.Dependencies ~}}
+                {{~ if dependency.Name == "com.vrchat.avatars" ~}}
+                  {{~ package_type = "Avatar" ~}}
+                {{~ else if dependency.Name == "com.vrchat.worlds" and package_type != "Avatar" ~}}
+                  {{~ package_type = "World" ~}}
+                {{~ end ~}}
+              {{~ end ~}}
+              {{ package_type }}
             </fluent-data-grid-cell>
             <fluent-data-grid-cell grid-column="3" class="row align-items-center justify-content-end">
               <fluent-button appearance="accent" class="rowAddToVccButton" data-package-id="{{ package.Name }}">Add to VCC</fluent-button>
