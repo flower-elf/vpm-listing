@@ -7,8 +7,6 @@ on:
       - main
     paths:
       - source.json
-      - Website/**
-      - .github/workflows/build-listing.yml
   schedule:
     - cron: "17 */6 * * *"
 
